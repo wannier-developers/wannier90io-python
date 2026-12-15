@@ -16,7 +16,7 @@ patterns = {
         r'(!|#)[ \t]*(?P<comment>.+)\n',
     ),
     'parameter': re.compile(
-        r'^[ \t]*(?!begin|end)(?P<parameter>\w+)[ \t]*[ =:][ \t]*(?P<value>[\S ]+)[ \t]*$',
+        r'^[ \t]*(?!begin|end)(?P<parameter>\w+)[ \t]*[ =:][ \t]*(?P<value>[\S \t]+)[ \t]*$',
         re.IGNORECASE | re.MULTILINE
     ),
     'block': re.compile(
@@ -46,7 +46,7 @@ def convert(string: str) -> int | float | bool | str | list[int] | list[float]:
             return [float(x) for x in re.split(r'[ \t,;]+', string)]
     elif re.compile(r'^\d+(-\d+)?([ \t,;]+\d+(-\d+)?)+$').match(string):
         values = []
-        for component in re.split('[ \t,;]', string):
+        for component in re.split(r'[ \t,;]+', string):
             if '-' in component:
                 [i1, i2] = list(map(int, component.split('-')))
                 values += list(range(i1, i2+1))
